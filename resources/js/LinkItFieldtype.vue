@@ -228,11 +228,17 @@ export default {
           this.value === null || this.value.length === 0 ? {} : this.value;
 
         const updated = { ...current };
+        const isEmpty = value =>
+          value === null ||
+          value === "" ||
+          (Array.isArray(value) && value.length === 0);
 
         Object.keys(newValue).forEach(key => {
-          // `internal` declares every possible key with a null default, so
-          // copying it back wholesale invents keys the saved value never had.
-          if (newValue[key] === null && !(key in current)) return;
+          // `internal` declares every possible key with a null default, and the
+          // `internal.type` watcher turns the relationship keys into empty
+          // arrays. The saved value never has empty keys because `process()`
+          // strips them, so copying those back would make it look changed.
+          if (isEmpty(newValue[key]) && !(key in current)) return;
 
           updated[key] = newValue[key];
         });
