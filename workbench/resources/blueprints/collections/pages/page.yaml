@@ -1,0 +1,37 @@
+title: Page
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+          -
+            handle: link
+            field:
+              type: link_it
+              display: Link
+              newWindow: true
+              text: true
+              aria: true
+              append: true
+              collections:
+                - pages
+              containers:
+                - assets
+              taxonomies:
+                - tags
+          -
+            handle: url_link
+            field:
+              type: link_it
+              display: 'URL link'
+              instructions: 'Allows only the URL type.'
+              types:
+                - url

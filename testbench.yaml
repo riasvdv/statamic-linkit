@@ -1,0 +1,28 @@
+laravel: '@testbench'
+
+env:
+  - APP_KEY=base64:rg885jL1nctoWr8zyEJHreL6Utl6umbWUskyafZHOI8=
+  - APP_NAME="Link It Workbench"
+  - APP_DEBUG=true
+  - CACHE_STORE=file
+  - SESSION_DRIVER=file
+  - QUEUE_CONNECTION=sync
+
+providers:
+  - Workbench\App\Providers\WorkbenchServiceProvider
+
+workbench:
+  start: '/cp'
+  install: false
+  health: false
+  discovers:
+    web: false
+    api: false
+    commands: false
+    components: false
+    factories: false
+    views: false
+  build:
+    - vendor:publish:
+        --tag: [statamic-cp, statamic-link-it]
+        --force: true

@@ -1,0 +1,8 @@
+services:
+  workbench:
+    command: composer run build && vendor/bin/testbench serve --host=127.0.0.1 --port="$PORT"
+    health: /cp/auth/login
+    portal:
+      url: /workbench/login
+      title: Statamic control panel
+      description: Signs in as admin@example.com (password "password") and opens the control panel.

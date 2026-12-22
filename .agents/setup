@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb to build the addon and serve the Statamic workbench
+# declared in .amp/services.yaml.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+step() {
+	echo "==> $1 ($(date +%T))"
+}
+
+php_packages=(php8.6-cli php8.6-curl php8.6-gd php8.6-intl php8.6-mbstring php8.6-sqlite3 php8.6-xml php8.6-zip unzip)
+
+step "PHP 8.6"
+if ! dpkg -s "${php_packages[@]}" >/dev/null 2>&1; then
+	codename=$(. /etc/os-release && echo "$VERSION_CODENAME")
+	if [ ! -f /etc/apt/sources.list.d/sury-php.list ]; then
+		curl -fsSL --compressed https://packages.sury.org/php/apt.gpg | sudo tee /usr/share/keyrings/sury-php.gpg >/dev/null
+		echo "deb [signed-by=/usr/share/keyrings/sury-php.gpg] https://packages.sury.org/php/ $codename main" |
+			sudo tee /etc/apt/sources.list.d/sury-php.list >/dev/null
+	fi
+	sudo apt-get update -qq
+	sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "${php_packages[@]}"
+fi
+sudo update-alternatives --set php /usr/bin/php8.6 >/dev/null
+
+step "Composer"
+if ! command -v composer >/dev/null 2>&1; then
+	curl -fsSL --compressed -o /tmp/composer.phar https://getcomposer.org/download/latest-stable/composer.phar
+	sudo install -m 755 /tmp/composer.phar /usr/local/bin/composer
+	rm /tmp/composer.phar
+fi
+
+# Also runs npm install in vendor/statamic/cms, which the Vite build imports from.
+step "composer install"
+composer install --no-interaction --no-progress
+
+step "npm ci"
+npm ci --no-audit --no-fund
+
+step "Done"

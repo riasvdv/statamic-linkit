@@ -1,3 +1,5 @@
 node_modules
 vendor
 mix-manifest.json
+.amp/portals/
+workbench/storage/assets/.meta/
