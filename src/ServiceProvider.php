@@ -40,20 +40,20 @@ class ServiceProvider extends AddonServiceProvider
             function ($attribute, $value, $parameters, \Illuminate\Validation\Validator $validator) {
                 $required = $parameters[0] === 'required';
 
-                switch ($value['type']) {
+                switch ($value['type'] ?? null) {
                     case 'url':
                         if (!$required && empty($value['url'])) {
                             return true;
                         }
 
                         if ($required && empty($value['url'])) {
-                            $validator->errors()->add($attribute, trans('addons.LinkIt::messages.required', ['attribute' => trans('addons.LinkIt::fieldtype.url')]));
+                            $validator->errors()->add($attribute, trans('link-it::messages.required', ['attribute' => trans('link-it::fieldtype.url')]));
 
                             return true;
                         }
 
                         if (!$this->validateUrl($value['url'])) {
-                            $validator->errors()->add($attribute, trans('addons.LinkIt::messages.url', ['attribute' => trans('addons.LinkIt::fieldtype.url')]));
+                            $validator->errors()->add($attribute, trans('link-it::messages.url', ['attribute' => trans('link-it::fieldtype.url')]));
 
                             return true;
                         }
@@ -64,13 +64,13 @@ class ServiceProvider extends AddonServiceProvider
                         }
 
                         if ($required && empty($value['url'])) {
-                            $validator->errors()->add($attribute, trans('addons.LinkIt::messages.required', ['attribute' => trans('addons.LinkIt::fieldtype.email')]));
+                            $validator->errors()->add($attribute, trans('link-it::messages.required', ['attribute' => trans('link-it::fieldtype.email')]));
 
                             return true;
                         }
 
                         if (filter_var($value['url'], FILTER_VALIDATE_EMAIL) === false) {
-                            $validator->errors()->add($attribute, trans('addons.LinkIt::messages.email', ['attribute' => trans('addons.LinkIt::fieldtype.email')]));
+                            $validator->errors()->add($attribute, trans('link-it::messages.email', ['attribute' => trans('link-it::fieldtype.email')]));
 
                             return true;
                         }
@@ -84,7 +84,7 @@ class ServiceProvider extends AddonServiceProvider
                                 && empty($value['entry'])
                         )
                         ) {
-                            $validator->errors()->add($attribute, trans('addons.LinkIt::messages.required', ['attribute' => 'LinkIt']));
+                            $validator->errors()->add($attribute, trans('link-it::messages.required', ['attribute' => 'LinkIt']));
 
                             return true;
                         }
@@ -107,6 +107,11 @@ class ServiceProvider extends AddonServiceProvider
     {
         if (!is_string($value)) {
             return false;
+        }
+
+        // Relative URLs, such as /contact, ?page=2, or #top, point to this site.
+        if (preg_match('~^[/?#]\S*$~', $value)) {
+            return true;
         }
         /*
          * This pattern is derived from Symfony\Component\Validator\Constraints\UrlValidator (2.7.4).

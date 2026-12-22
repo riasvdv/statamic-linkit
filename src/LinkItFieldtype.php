@@ -69,7 +69,7 @@ class LinkItFieldtype extends Fieldtype
     public function extraRules(): array
     {
         return [
-            'link_it:'.($this->config('required') ? 'required' : 'nullable'),
+            $this->field->handle() => ['link_it:'.($this->config('required') ? 'required' : 'nullable')],
         ];
     }
 
