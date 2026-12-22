@@ -26,7 +26,8 @@
             "Composer\\Config::disableProcessTimeout",
             "@build",
             "@php vendor/bin/testbench serve --ansi"
-        ]
+        ],
+        "test": "@php vendor/bin/pest"
     },
     "extra": {
         "statamic": {
@@ -41,15 +42,18 @@
     },
     "config": {
         "allow-plugins": {
-            "pixelfear/composer-dist-plugin": true
+            "pixelfear/composer-dist-plugin": true,
+            "pestphp/pest-plugin": true
         }
     },
     "require-dev": {
-        "orchestra/testbench": "^10.0 || ^11.0"
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "pestphp/pest": "^5.5"
     },
     "autoload-dev": {
         "psr-4": {
-            "Workbench\\App\\": "workbench/app/"
+            "Workbench\\App\\": "workbench/app/",
+            "Rias\\LinkIt\\Tests\\": "tests/"
         }
     }
 }
