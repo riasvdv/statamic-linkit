@@ -131,7 +131,7 @@ class LinkItFieldtype extends Fieldtype
                 ->map(function (\Statamic\Entries\Collection $collection) use ($value) {
                     $field = $this->nestedEntriesFieldtype(
                         $collection,
-                        $value && $value['type'] === 'entry' && $value['collection'] === $collection->handle()
+                        $value && ($value['type'] ?? null) === 'entry' && ($value['collection'] ?? null) === $collection->handle()
                             ? ($value['entry'] ?? null)
                             : null,
                     );
@@ -148,7 +148,7 @@ class LinkItFieldtype extends Fieldtype
                 ->map(function (\Statamic\Assets\AssetContainer $container) use ($value) {
                     $field = $this->nestedAssetsFieldtype(
                         $container,
-                        $value && $value['type'] === 'asset' && $value['container'] === $container->handle()
+                        $value && ($value['type'] ?? null) === 'asset' && ($value['container'] ?? null) === $container->handle()
                             ? ($value['asset'] ?? null)
                             : null,
                     );
@@ -165,7 +165,7 @@ class LinkItFieldtype extends Fieldtype
                 ->map(function (\Statamic\Taxonomies\Taxonomy $taxonomy) use ($value) {
                     $field = $this->nestedTermsFieldtype(
                         $taxonomy,
-                        $value && $value['type'] === 'term' && $value['taxonomy'] === $taxonomy->handle()
+                        $value && ($value['type'] ?? null) === 'term' && ($value['taxonomy'] ?? null) === $taxonomy->handle()
                             ? ($value['term'] ?? null)
                             : null,
                     );
